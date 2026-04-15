@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;フットサル交代管理&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: sans-serif; padding: 15px; background: #f0f2f5; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.player { background: white; padding: 15px; margin: 10px 0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.in { border-left: 8px solid #4caf50; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.out { border-left: 8px solid #f44336; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button { padding: 15px 30px; cursor: pointer; font-size: 18px; border-radius: 8px; border: none; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-in { background: #4caf50; color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-out { background: #f44336; color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3&gt;出場時間管理 (10人)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let players = Array.from({length: 10}, (_, i) =&gt; ({<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>name: `選手${i+1}`, status: "bench", start: 0, total: 0<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function update() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const app = document.getElementById('app');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>app.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const now = Math.floor(Date.now() / 1000);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>players.forEach((p, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let currentSession = p.status === 'in' ? (now - p.start) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let total = p.total + currentSession;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.className = `player ${p.status === 'in' ? 'in' : 'out'}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;&lt;strong&gt;${p.name}&lt;/strong&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>累計: ${Math.floor(total/60)}分${total%60}秒&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="${p.status === 'bench' ? 'btn-in' : 'btn-out'}" onclick="toggle(${i})"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${p.status === 'bench' ? 'IN' : 'OUT'}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggle(i) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const now = Math.floor(Date.now() / 1000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (players[i].status === 'bench') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>players[i].status = 'in';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>players[i].start = now;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>players[i].total += (now - players[i].start);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>players[i].status = 'bench';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>update();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setInterval(update, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>update();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
